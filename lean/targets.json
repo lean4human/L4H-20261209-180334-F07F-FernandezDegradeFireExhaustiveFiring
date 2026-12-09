@@ -24,6 +24,30 @@
           "value": "穷尽发火是第 2 至 3 节周期性结果的假设之一。本题问强耦合三细胞链是否存在不满足该假设的周期行为。"
         }
       },
+      "review": {
+        "boundary_cases": "The inequalities in η and ε are strict, and the positive period allows any valid length. A coordinate may remain at zero when it is the only zero coordinate. Pre-reset endpoints and post-reset states are both checked. The first arrival condition and continuity yield equality for the one firing repressor at the endpoint.",
+        "correspondence": {
+          "conclusion": "For every qualifying periodic trajectory and every natural event index, the three successive labels give a bijection on Fin 3. The published question uses the positive universal direction.",
+          "correspondence": "The frozen English text and the matching bilingual request give the same quantifiers as the Lean implication. Positive periodic runs recover the source cube and the repeated state determines the same subsequent waits and firing labels.",
+          "definitions": "Equation (1) gives unit-speed degradation with a zero floor and reset to one. Sections 4–4.1 fix the directed three-cell matrix, and §1 defines exhaustiveness by a permutation in every length-three firing window.",
+          "hypotheses": "The frozen question fixes real parameters with 0 < η < 1 and 1/2 < ε < 1 − η, an initially degrading state, distinct coordinates on each closed degrading segment and after the reset, and a unique first threshold crossing per event.",
+          "reviewer": "site-review-ZrE3JiGVtMgYAZaDrZGGbPSrVZhCrHpz_n-1OcNn0yo",
+          "scope": "The target concerns the general periodic-trajectory belief in the strong branch. Fernandez’s printed six-firing calculation has its own itinerary, and the statements on rarity and general-network recurrence are separate questions.",
+          "source_statement": "Fernandez, arXiv:1809.03228v1, §5, p. 11, explicitly extends a proposed exclusion from the simplest itinerary to any periodic trajectory with non-exhaustive firing in the right transition graph of Figure 1."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the flow and implication locally. The proof candidate imports the pinned TrureTuring module and uses its result after unfolding the corresponding definitions and commuting max. Site admission and proof CI provide formal validation.",
+        "domains": "Fin 3 indexes the cells in source order via 0,1,2 ↔ 1,2,3. State coordinates and elapsed times are real and event indices and state periods are natural. A periodic real-vector run lies in the source cube: each state has a predecessor reset, and any coordinate above one drops strictly below its old value in one positive waiting interval and stays below it, contradicting periodic return.",
+        "evidence": {
+          "audit_sha256": "7323319f7656cc898862d444078c8ee6e7d90144deb439354551074361f83ea6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c3eb7f2a3da7bbde47f0d5baef3b4aebf8131bbf2860419ff9a92f505a1a429"
+        },
+        "nonvacuity": "The pinned upstream result uses η = 3/20, ε = 4/5 and a period-nine run with states in the cube, verified initial conditions and legal segments. The first three labels are the same, giving a concrete failure of exhaustiveness.",
+        "preparer": "site-publication-07c0906d8cec8e9d9be97a5908d66709692b8389",
+        "reviewer": "site-review-ZrE3JiGVtMgYAZaDrZGGbPSrVZhCrHpz_n-1OcNn0yo",
+        "source_sha256": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22",
+        "target_digest": "046e5e14e9877d5f5abfdda653a8634183bbc1a466348d923461a861babb6afe"
+      },
       "source": {
         "authors": [
           "Bastien Fernandez"
@@ -34,7 +58,7 @@
         "revision": "07c0906d8cec8e9d9be97a5908d66709692b8389",
         "sha256": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "046e5e14e9877d5f5abfdda653a8634183bbc1a466348d923461a861babb6afe"
     }
   }
