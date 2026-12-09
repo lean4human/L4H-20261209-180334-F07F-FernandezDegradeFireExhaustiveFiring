@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $0<\\eta<1$ and $\\tfrac12<\\epsilon<1-\\eta$. Consider the unidirectional chain of three cells with state in $[0,1]^3$",
+      "id": "parameters-and-state-domain",
+      "lean_fragment": "  ∀ η ε : ℝ, 0 < η → η < 1 → 1 / 2 < ε → ε < 1 - η →\n    ∀ (s : ℕ → Fin 3 → ℝ) (lab : ℕ → Fin 3) (τ : ℕ → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$W=\\begin{pmatrix}1-\\epsilon&0&\\epsilon\\\\\\epsilon&1-\\epsilon&0\\\\0&\\epsilon&1-\\epsilon\\end{pmatrix}.$$",
+      "id": "directed-coupling",
+      "lean_fragment": "noncomputable def FernandezDegradeFire.coupling (ε : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  Matrix.circulant ![1 - ε, ε, 0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start from a state $s_0$ with $(Ws_0)_j>\\eta$ for every cell $j$.",
+      "id": "initial-threshold",
+      "lean_fragment": "      (∀ j, η < (FernandezDegradeFire.coupling ε *ᵥ s 0) j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After elapsed time $t$, the degrading state has coordinates $\\bigl(c_t(s_k)\\bigr)_j=\\max\\{(s_k)_j-t,0\\}$.",
+      "id": "saturated-degradation",
+      "lean_fragment": "noncomputable def FernandezDegradeFire.cut (t : ℝ) (x : Fin 3 → ℝ) : Fin 3 → ℝ :=\n  fun j => max (x j - t) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The wait $\\tau_k>0$ ends at the first time when a repressor reaches the threshold $\\eta$. At that time only one cell, with label $\\ell_k$, has repressor level at or below $\\eta$.",
+      "id": "first-unique-firing",
+      "lean_fragment": "  ∀ k, 0 < τ k ∧\n    (∀ t, 0 ≤ t → t < τ k → ∀ j,\n      η < (FernandezDegradeFire.coupling ε *ᵥ FernandezDegradeFire.cut t (s k)) j) ∧\n    (FernandezDegradeFire.coupling ε *ᵥ FernandezDegradeFire.cut (τ k) (s k)) (lab k) ≤ η ∧\n    (∀ j, j ≠ lab k →\n      η < (FernandezDegradeFire.coupling ε *ᵥ FernandezDegradeFire.cut (τ k) (s k)) j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $s_{k+1}$ is $c_{\\tau_k}(s_k)$ with coordinate $\\ell_k$ reset to $1$.",
+      "id": "reset-update",
+      "lean_fragment": "    s (k + 1) = FernandezDegradeFire.reset (FernandezDegradeFire.cut (τ k) (s k)) (lab k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require the three state coordinates to be pairwise distinct throughout each closed degradation interval and immediately after every reset.",
+      "id": "distinct-coordinates",
+      "lean_fragment": "    (∀ t, 0 ≤ t → t ≤ τ k → Function.Injective (FernandezDegradeFire.cut t (s k))) ∧\n    Function.Injective (s (k + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the trajectory is periodic, so that $s_{k+p}=s_k$ for every $k\\ge0$ for some positive integer $p$.",
+      "id": "event-periodicity",
+      "lean_fragment": "def FernandezDegradeFire.IsPeriodic (s : ℕ → Fin 3 → ℝ) : Prop :=\n  ∃ p > 0, ∀ k, s (k + p) = s k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every such trajectory have exhaustive firing for every admissible pair $(\\eta,\\epsilon)$? That is, must each triple $(\\ell_k,\\ell_{k+1},\\ell_{k+2})$ be a permutation of $(1,2,3)$?",
+      "id": "universal-exhaustiveness",
+      "lean_fragment": "def FernandezDegradeFire.IsExhaustive (lab : ℕ → Fin 3) : Prop :=\n  ∀ k, Function.Bijective ![lab k, lab (k + 1), lab (k + 2)]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-07c0906d8cec8e9d9be97a5908d66709692b8389",
+  "reading": {
+    "en": {
+      "contribution": "The target states the right-panel question as a universal implication for saturated three-cell runs, with a positive state period and a bijectivity test on each three-event firing window.",
+      "credit": "Bastien Fernandez states the belief in arXiv:1809.03228v1, §5, p. 11, and calculates an obstruction for a specified six-firing itinerary on pp. 11–12. TrureTuring’s pinned DegradeFireNonExhaustiveOrbitRefutation.result refutes the universal assertion.",
+      "motivation": "Fernandez’s periodicity results use exhaustive firing. The strongly coupled chain tests whether a periodic trajectory can escape that hypothesis through repeated firing.",
+      "statement": "Let $0<\\eta<1$ and $\\tfrac12<\\epsilon<1-\\eta$. Consider the unidirectional chain of three cells with state in $[0,1]^3$ and coupling matrix\n$$W=\\begin{pmatrix}1-\\epsilon&0&\\epsilon\\\\\\epsilon&1-\\epsilon&0\\\\0&\\epsilon&1-\\epsilon\\end{pmatrix}.$$\nStart from a state $s_0$ with $(Ws_0)_j>\\eta$ for every cell $j$. For each $k\\ge0$, let $s_k$ be the state at the start of the next waiting interval. After elapsed time $t$, the degrading state has coordinates $\\bigl(c_t(s_k)\\bigr)_j=\\max\\{(s_k)_j-t,0\\}$. The wait $\\tau_k>0$ ends at the first time when a repressor reaches the threshold $\\eta$. At that time only one cell, with label $\\ell_k$, has repressor level at or below $\\eta$. The state $s_{k+1}$ is $c_{\\tau_k}(s_k)$ with coordinate $\\ell_k$ reset to $1$. Require the three state coordinates to be pairwise distinct throughout each closed degradation interval and immediately after every reset.\n\nSuppose the trajectory is periodic, so that $s_{k+p}=s_k$ for every $k\\ge0$ for some positive integer $p$. Must every such trajectory have exhaustive firing for every admissible pair $(\\eta,\\epsilon)$? That is, must each triple $(\\ell_k,\\ell_{k+1},\\ell_{k+2})$ be a permutation of $(1,2,3)$?",
+      "title": "Fernandez’s question on exhaustive firing in a strongly coupled three-cell degrade-and-fire chain"
+    },
+    "zh": {
+      "contribution": "冻结目标把图 1 右图对应的问题写成全称蕴含，保留零点饱和、首次且唯一的阈值发火、正的状态周期，并检查每个连续三次发火窗口的双射性。",
+      "credit": "Bastien Fernandez 在 arXiv:1809.03228v1 第 5 节第 11 页提出一般排除猜想，第 11–12 页计算了一条指定六次发火行程。TrureTuring 的固定声明 DegradeFireNonExhaustiveOrbitRefutation.result 否证一般排除断言。",
+      "motivation": "Fernandez 的周期性结果以穷尽发火为假设。强耦合三细胞链提出一个具体问题，即重复发火能否形成超出该假设的周期轨道。",
+      "statement": "设 $0<\\eta<1$ 且 $\\tfrac12<\\epsilon<1-\\eta$。考虑状态属于 $[0,1]^3$ 的单向三细胞链，其耦合矩阵为\n$$W=\\begin{pmatrix}1-\\epsilon&0&\\epsilon\\\\\\epsilon&1-\\epsilon&0\\\\0&\\epsilon&1-\\epsilon\\end{pmatrix}.$$\n取初态 $s_0$，使每个细胞 $j$ 都满足 $(Ws_0)_j>\\eta$。对每个 $k\\ge0$，记 $s_k$ 为该次等待开始时的状态。经过时间 $t$，降解所得状态的坐标为 $\\bigl(c_t(s_k)\\bigr)_j=\\max\\{(s_k)_j-t,0\\}$。等待时间 $\\tau_k>0$ 结束于某个抑制量首次达到阈值 $\\eta$ 的时刻。此时恰有一个细胞的抑制量不超过 $\\eta$，其编号记为 $\\ell_k$。将 $c_{\\tau_k}(s_k)$ 的第 $\\ell_k$ 个坐标重置为 $1$，得到下一状态 $s_{k+1}$。要求在每段闭降解区间内及每次重置后，三个坐标均两两不同。\n\n假定轨道是周期的，即存在正整数 $p$，使每个 $k\\ge0$ 都满足 $s_{k+p}=s_k$。对每组允许的参数 $(\\eta,\\epsilon)$，每一条这样的轨道都必然穷尽发火吗？也就是说，每组三个连续的发火编号 $(\\ell_k,\\ell_{k+1},\\ell_{k+2})$ 都必然是 $(1,2,3)$ 的一个排列吗？",
+      "title": "Fernandez 的强耦合三细胞降解–发火链的穷尽发火问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180334-F07F-FernandezDegradeFireExhaustiveFiring",
+  "review_scope": {
+    "boundary_cases": "The inequalities in η and ε are strict, and the positive period allows any valid length. A coordinate may remain at zero when it is the only zero coordinate. Pre-reset endpoints and post-reset states are both checked. The first arrival condition and continuity yield equality for the one firing repressor at the endpoint.",
+    "correspondence": {
+      "conclusion": "For every qualifying periodic trajectory and every natural event index, the three successive labels give a bijection on Fin 3. The published question uses the positive universal direction.",
+      "correspondence": "The frozen English text and the matching bilingual request give the same quantifiers as the Lean implication. Positive periodic runs recover the source cube and the repeated state determines the same subsequent waits and firing labels.",
+      "definitions": "Equation (1) gives unit-speed degradation with a zero floor and reset to one. Sections 4–4.1 fix the directed three-cell matrix, and §1 defines exhaustiveness by a permutation in every length-three firing window.",
+      "hypotheses": "The frozen question fixes real parameters with 0 < η < 1 and 1/2 < ε < 1 − η, an initially degrading state, distinct coordinates on each closed degrading segment and after the reset, and a unique first threshold crossing per event.",
+      "reviewer": "site-review-ZrE3JiGVtMgYAZaDrZGGbPSrVZhCrHpz_n-1OcNn0yo",
+      "scope": "The target concerns the general periodic-trajectory belief in the strong branch. Fernandez’s printed six-firing calculation has its own itinerary, and the statements on rarity and general-network recurrence are separate questions.",
+      "source_statement": "Fernandez, arXiv:1809.03228v1, §5, p. 11, explicitly extends a proposed exclusion from the simplest itinerary to any periodic trajectory with non-exhaustive firing in the right transition graph of Figure 1."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the flow and implication locally. The proof candidate imports the pinned TrureTuring module and uses its result after unfolding the corresponding definitions and commuting max. Site admission and proof CI provide formal validation.",
+    "domains": "Fin 3 indexes the cells in source order via 0,1,2 ↔ 1,2,3. State coordinates and elapsed times are real and event indices and state periods are natural. A periodic real-vector run lies in the source cube: each state has a predecessor reset, and any coordinate above one drops strictly below its old value in one positive waiting interval and stays below it, contradicting periodic return.",
+    "nonvacuity": "The pinned upstream result uses η = 3/20, ε = 4/5 and a period-nine run with states in the cube, verified initial conditions and legal segments. The first three labels are the same, giving a concrete failure of exhaustiveness.",
+    "preparer": "site-publication-07c0906d8cec8e9d9be97a5908d66709692b8389",
+    "reviewer": "site-review-ZrE3JiGVtMgYAZaDrZGGbPSrVZhCrHpz_n-1OcNn0yo",
+    "source_sha256": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22",
+    "target_digest": "046e5e14e9877d5f5abfdda653a8634183bbc1a466348d923461a861babb6afe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bastien Fernandez"
+    ],
+    "locator": "§5, “Concluding Remarks,” p. 11 (PDF p. 11), the paragraph beginning “Furthermore, while non-exhaustive firings cannot a priori be excluded in full generality”. “We believe that similar impossibility prevails for any other periodic trajectory with non-exhaustive firing in this graph.” The setup is in §1, equation (1), and §4.1, the right panel of Figure 1.",
+    "path": "README.md",
+    "prior_credit": "Bastien Fernandez posed the general exclusion as a belief in §5 and gave a six-firing calculation for a specified itinerary on pp. 11–12. TrureTuring’s fixed Lean declaration proves the negation of the general exclusion.",
+    "revision": "07c0906d8cec8e9d9be97a5908d66709692b8389",
+    "sha256": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22"
+  },
+  "source_digest": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22",
+  "sources": {
+    "README.md": {
+      "sha256": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The coupling matrix of Fernandez's unidirectional chain. -/\nnoncomputable def FernandezDegradeFire.coupling (ε : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=\n  Matrix.circulant ![1 - ε, ε, 0]\n\n/-- Degradation at unit speed with saturation at zero. -/\nnoncomputable def FernandezDegradeFire.cut (t : ℝ) (x : Fin 3 → ℝ) : Fin 3 → ℝ :=\n  fun j => max (x j - t) 0\n\nnoncomputable def FernandezDegradeFire.reset (x : Fin 3 → ℝ) (i : Fin 3) : Fin 3 → ℝ :=\n  Function.update x i 1\n\n/-- Each step degrades until the unique first firing, then resets that cell. -/\ndef FernandezDegradeFire.IsRun (ε η : ℝ) (s : ℕ → Fin 3 → ℝ)\n    (lab : ℕ → Fin 3) (τ : ℕ → ℝ) : Prop :=\n  ∀ k, 0 < τ k ∧\n    (∀ t, 0 ≤ t → t < τ k → ∀ j,\n      η < (FernandezDegradeFire.coupling ε *ᵥ FernandezDegradeFire.cut t (s k)) j) ∧\n    (FernandezDegradeFire.coupling ε *ᵥ FernandezDegradeFire.cut (τ k) (s k)) (lab k) ≤ η ∧\n    (∀ j, j ≠ lab k →\n      η < (FernandezDegradeFire.coupling ε *ᵥ FernandezDegradeFire.cut (τ k) (s k)) j) ∧\n    (∀ t, 0 ≤ t → t ≤ τ k → Function.Injective (FernandezDegradeFire.cut t (s k))) ∧\n    Function.Injective (s (k + 1)) ∧\n    s (k + 1) = FernandezDegradeFire.reset (FernandezDegradeFire.cut (τ k) (s k)) (lab k)\n\ndef FernandezDegradeFire.IsPeriodic (s : ℕ → Fin 3 → ℝ) : Prop :=\n  ∃ p > 0, ∀ k, s (k + p) = s k\n\ndef FernandezDegradeFire.IsExhaustive (lab : ℕ → Fin 3) : Prop :=\n  ∀ k, Function.Bijective ![lab k, lab (k + 1), lab (k + 2)]\n\n/-- The universal exclusion of periodic orbits with non-exhaustive firing. -/\ndef wishpool_target_prop : Prop :=\n  ∀ η ε : ℝ, 0 < η → η < 1 → 1 / 2 < ε → ε < 1 - η →\n    ∀ (s : ℕ → Fin 3 → ℝ) (lab : ℕ → Fin 3) (τ : ℕ → ℝ),\n      (∀ j, η < (FernandezDegradeFire.coupling ε *ᵥ s 0) j) →\n      FernandezDegradeFire.IsRun ε η s lab τ →\n      FernandezDegradeFire.IsPeriodic s →\n      FernandezDegradeFire.IsExhaustive lab\n",
+    "state": "preparing",
+    "target_digest": "046e5e14e9877d5f5abfdda653a8634183bbc1a466348d923461a861babb6afe"
+  },
+  "target_id": "proposition"
+}
