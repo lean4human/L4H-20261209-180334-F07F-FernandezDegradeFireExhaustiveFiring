@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180334-F07F-FernandezDegradeFireExhaustiveFiring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $0<\\eta<1$ and $\\tfrac12<\\epsilon<1-\\eta$. Consider the unidirectional chain of three cells with state in $[0,1]^3$ and coupling matrix\n$$W=\\begin{pmatrix}1-\\epsilon&0&\\epsilon\\\\\\epsilon&1-\\epsilon&0\\\\0&\\epsilon&1-\\epsilon\\end{pmatrix}.$$\nStart from a state $s_0$ with $(Ws_0)_j>\\eta$ for every cell $j$. For each $k\\ge0$, let $s_k$ be the state at the start of the next waiting interval. After elapsed time $t$, the degrading state has coordinates $\\bigl(c_t(s_k)\\bigr)_j=\\max\\{(s_k)_j-t,0\\}$. The wait $\\tau_k>0$ ends at the first time when a repressor reaches the threshold $\\eta$. At that time only one cell, with label $\\ell_k$, has repressor level at or below $\\eta$. The state $s_{k+1}$ is $c_{\\tau_k}(s_k)$ with coordinate $\\ell_k$ reset to $1$. Require the three state coordinates to be pairwise distinct throughout each closed degradation interval and immediately after every reset.\n\nSuppose the trajectory is periodic, so that $s_{k+p}=s_k$ for every $k\\ge0$ for some positive integer $p$. Must every such trajectory have exhaustive firing for every admissible pair $(\\eta,\\epsilon)$? That is, must each triple $(\\ell_k,\\ell_{k+1},\\ell_{k+2})$ be a permutation of $(1,2,3)$?",
+          "title": "Fernandez’s question on exhaustive firing in a strongly coupled three-cell degrade-and-fire chain",
+          "value": "Exhaustive firing is a hypothesis of the periodicity results in §§2–3. The question asks whether the strongly coupled three-cell chain can have periodic behavior outside that hypothesis."
+        },
+        "zh": {
+          "statement": "设 $0<\\eta<1$ 且 $\\tfrac12<\\epsilon<1-\\eta$。考虑状态属于 $[0,1]^3$ 的单向三细胞链，其耦合矩阵为\n$$W=\\begin{pmatrix}1-\\epsilon&0&\\epsilon\\\\\\epsilon&1-\\epsilon&0\\\\0&\\epsilon&1-\\epsilon\\end{pmatrix}.$$\n取初态 $s_0$，使每个细胞 $j$ 都满足 $(Ws_0)_j>\\eta$。对每个 $k\\ge0$，记 $s_k$ 为该次等待开始时的状态。经过时间 $t$，降解所得状态的坐标为 $\\bigl(c_t(s_k)\\bigr)_j=\\max\\{(s_k)_j-t,0\\}$。等待时间 $\\tau_k>0$ 结束于某个抑制量首次达到阈值 $\\eta$ 的时刻。此时恰有一个细胞的抑制量不超过 $\\eta$，其编号记为 $\\ell_k$。将 $c_{\\tau_k}(s_k)$ 的第 $\\ell_k$ 个坐标重置为 $1$，得到下一状态 $s_{k+1}$。要求在每段闭降解区间内及每次重置后，三个坐标均两两不同。\n\n假定轨道是周期的，即存在正整数 $p$，使每个 $k\\ge0$ 都满足 $s_{k+p}=s_k$。对每组允许的参数 $(\\eta,\\epsilon)$，每一条这样的轨道都必然穷尽发火吗？也就是说，每组三个连续的发火编号 $(\\ell_k,\\ell_{k+1},\\ell_{k+2})$ 都必然是 $(1,2,3)$ 的一个排列吗？",
+          "title": "Fernandez 的强耦合三细胞降解–发火链的穷尽发火问题",
+          "value": "穷尽发火是第 2 至 3 节周期性结果的假设之一。本题问强耦合三细胞链是否存在不满足该假设的周期行为。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bastien Fernandez"
+        ],
+        "locator": "§5, “Concluding Remarks,” p. 11 (PDF p. 11), the paragraph beginning “Furthermore, while non-exhaustive firings cannot a priori be excluded in full generality”. “We believe that similar impossibility prevails for any other periodic trajectory with non-exhaustive firing in this graph.” The setup is in §1, equation (1), and §4.1, the right panel of Figure 1.",
+        "path": "README.md",
+        "prior_credit": "Bastien Fernandez posed the general exclusion as a belief in §5 and gave a six-firing calculation for a specified itinerary on pp. 11–12. TrureTuring’s fixed Lean declaration proves the negation of the general exclusion.",
+        "revision": "07c0906d8cec8e9d9be97a5908d66709692b8389",
+        "sha256": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22"
+      },
+      "state": "preparing",
+      "target_digest": "046e5e14e9877d5f5abfdda653a8634183bbc1a466348d923461a861babb6afe"
+    }
+  }
 }
