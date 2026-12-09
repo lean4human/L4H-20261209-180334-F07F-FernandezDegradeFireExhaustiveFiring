@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality at either coupling endpoint is outside this branch. A coordinate equal to zero or one is allowed by the state cube.",
+      "clause": "parameters-and-state-domain",
+      "conclusion": "These bounds select the right panel of Figure 1 and govern the universal implication for each admissible parameter pair.",
+      "definitions": "The physical configuration is a normalized three-coordinate state. Lean uses a real-valued Fin 3 vector, with the cube bounds forced by periodic runs.",
+      "dependencies": "Every predecessor reset produces nonnegative coordinates. If an initial value exceeds one at any step, the positive wait and reset rule drive it strictly below that value and keep it there, contradicting periodic return.",
+      "hypotheses": "The source combines 0 < η < 1, ε < 1 − η and the strong branch ε > 1/2. The upper coupling bound is precisely the diagonal constraint wᵢᵢ > η.",
+      "nonvacuity": "The recorded witness at η = 3/20 and ε = 4/5 meets all four strict inequalities and its reset states lie in the cube.",
+      "quantifiers": "The parameters range over all real thresholds and couplings that satisfy the four strict bounds.",
+      "scope_and_credit": "The real-parameter regime comes from Fernandez §1 and §§4–4.1. The later TrureTuring witness instantiates it at one pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corner ε entry belongs in row one and column three, implementing the cyclic predecessor of cell one.",
+      "clause": "directed-coupling",
+      "conclusion": "The test at each event applies the matrix to the current expression vector to get the three repressor levels.",
+      "definitions": "With cells numbered in paper order, the first column is (1 − ε, ε, 0). The circulant entry at row i and column j uses tᵢ₋ⱼ, giving the displayed row orientation.",
+      "dependencies": "Section 4 gives the literal matrix and §4.1 gives the component action. Target uses matrix times vector on the left.",
+      "hypotheses": "Under the strict upper bound, each self-weight exceeds η. Each row has nonnegative coefficients and sum one.",
+      "nonvacuity": "At the recorded admissible parameters the diagonal and predecessor entries are both positive, so the directed interaction is present.",
+      "quantifiers": "The same coupling acts at all times and event indices, with rows indexed by the receiving cell and columns by the influencing cell.",
+      "scope_and_credit": "Fernandez specifies this unidirectional three-cell matrix. The fixed upstream claim uses the same circulant in the same label order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An initial repressor equal to η is excluded by the strict comparison. A zero expression coordinate is compatible with the hypothesis.",
+      "clause": "initial-threshold",
+      "conclusion": "This hypothesis selects initial states in the degrading phase for the implication about periodic runs.",
+      "definitions": "The initial level for cell j is the jth component of W applied to the initial state vector, at event index zero.",
+      "dependencies": "Target line 39 is also implied by the first-step test at t = 0 because the first wait is positive and the cut fixes nonnegative s₀.",
+      "hypotheses": "The initial inequality is η < (Ws₀)ⱼ, matching the source minimum condition across the three cells.",
+      "nonvacuity": "The fixed witness supplies initial_verified for all three cells at its recorded period-nine starting state.",
+      "quantifiers": "The target asks for the strict initial condition at every cell j, including the cell most recently reset.",
+      "scope_and_credit": "Fernandez states the initial repressor restriction in §4 and repeats it in the setup for §4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate can attain zero and stay there until a reset. The closed interval still requires the three coordinates to be distinct.",
+      "clause": "saturated-degradation",
+      "conclusion": "The degrading vector in the threshold tests and reset expression is the same cut of the current state.",
+      "definitions": "The cut subtracts elapsed time from each expression level and takes the maximum with zero, implementing unit speed above zero.",
+      "dependencies": "Continuity of max and of the linear coupling provides continuous repressors on each waiting interval.",
+      "hypotheses": "The elapsed time starts from zero and extends to the first threshold hit, with the endpoint used as the pre-reset state.",
+      "nonvacuity": "The known upstream run uses the saturated branch with zero coordinates while meeting the closed-interval injectivity requirements.",
+      "quantifiers": "At each natural event index, every cell follows the same coordinatewise flow at each elapsed time before the next reset.",
+      "scope_and_credit": "The saturation rule is Fernandez equation (1) and its explanatory text. The submitted solution unfolds the two cut spellings using commutativity of max.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict comparison holds on the half-open waiting interval. At its right endpoint equality is permitted for the selected cell only.",
+      "clause": "first-unique-firing",
+      "conclusion": "Continuity upgrades the selected endpoint bound to equality at the threshold. This identifies the same first firing specified by the manuscript.",
+      "definitions": "At the endpoint the label names the single repressor at or below η. Each of the other two remains strictly above η.",
+      "dependencies": "For two waits from the same state, the shorter threshold event violates the longer wait's pre-endpoint condition. Equal waits force the same label by uniqueness.",
+      "hypotheses": "The strict pre-endpoint inequalities and the endpoint comparisons implement first arrival and exclude simultaneous firings.",
+      "nonvacuity": "The fixed declaration supplies run_verified, whose block verification includes the positive wait and each of the endpoint tests.",
+      "quantifiers": "For every event the wait is a positive real number. Every repressor is strictly above threshold at all earlier nonnegative times.",
+      "scope_and_credit": "The firing rule is in Fernandez §1 and the unique-event restriction is in §4.1. The target keeps both conditions at every event.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive wait makes every pre-reset coordinate below one on a bounded orbit, so the updated coordinate is the unique one at one.",
+      "clause": "reset-update",
+      "conclusion": "The resulting vector is the state from which the next wait starts. It has one coordinate equal to one.",
+      "definitions": "The reset is Function.update on the pre-reset vector at the firing label, writing the real scalar one.",
+      "dependencies": "The rule uses the endpoint cut, the unique event label and the function update definition at Target lines 13–14.",
+      "hypotheses": "Only the unique triggering cell is reset. The other coordinates take their values from the endpoint of the same degradation interval.",
+      "nonvacuity": "The recorded nine-state list is linked by reset_verified, including the final transition back to the initial state.",
+      "quantifiers": "After each event k the successor equation fixes the whole vector at index k + 1.",
+      "scope_and_credit": "The update is Fernandez equation (1). Section 4.1 chooses a post-firing section using the reset coordinate equal to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the pre-reset endpoint and the state immediately after the reset are checked. One coordinate may be zero.",
+      "clause": "distinct-coordinates",
+      "conclusion": "The restriction applies throughout the run and includes the initial state via the time-zero cut on the recovered cube.",
+      "definitions": "Function.Injective on the coordinate function means every two different cell labels have different expression values.",
+      "dependencies": "The time-zero cut equals the state because periodicity and prior resets make every coordinate nonnegative. The next-state condition covers the jump.",
+      "hypotheses": "The target imposes both distinct coordinates and unique firing, matching the class analyzed around the right transition graph.",
+      "nonvacuity": "The fixed run establishes cut_distinct and state_distinct in its per-event verification.",
+      "quantifiers": "For every k, distinctness applies at every real time in the closed degradation interval and to the post-reset vector.",
+      "scope_and_credit": "Section 4.1 focuses on distinct coordinates and excludes simultaneous firings. Section 2's separate non-degeneracy condition concerns a different question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement allows a nonminimal period and periods longer than three events. Positive repeated waits prevent finite-time accumulation.",
+      "clause": "event-periodicity",
+      "conclusion": "Since the next wait and label are determined by the state, the event period repeats the full motion in time, with the period equal to the sum of the waits in one cycle.",
+      "definitions": "The period is for post-reset states, with k = 0 interpreted at the beginning of a waiting interval on the periodic cycle.",
+      "dependencies": "The time-domain reading follows by concatenating identical segments. A continuous periodic trajectory can be indexed starting immediately after a reset, with finitely many events per period since each cell has a positive lower bound on its own reset interval.",
+      "hypotheses": "Positivity excludes the zero shift and the equality for every k excludes an eventual-only period.",
+      "nonvacuity": "The upstream declaration exhibits a nine-event state period and verifies the associated run conditions.",
+      "quantifiers": "There is a positive natural event period p with equality of state vectors for every natural start index k.",
+      "scope_and_credit": "The source's general belief includes any periodic trajectory in the right-graph regime. The six-firing return condition is used for the particular calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every overlapping window must be a permutation in the positive claim. A single repeated label in one window suffices for the negative answer.",
+      "clause": "universal-exhaustiveness",
+      "conclusion": "The frozen proposition asserts exhaustive firing. Its negation is witnessed by one admissible periodic run with a nonbijective window.",
+      "definitions": "Function.Bijective on the three-entry label vector means that the three source labels 1, 2 and 3 each occur exactly once.",
+      "dependencies": "The window interpretation follows from the definition of an exhaustive firing sequence in §1 and the paper's right-graph periodicity claim in §5.",
+      "hypotheses": "The implication uses the initial condition, legal run and state periodicity as premises, as shown in Target lines 36–42.",
+      "nonvacuity": "The fixed result applies the universal claim to its nine-event orbit, whose first three firings have the same label.",
+      "quantifiers": "For every admissible pair and every legal periodic run, the conclusion quantifies over every event index k and its next two successors.",
+      "scope_and_credit": "Fernandez poses the universal exclusion and presents a calculation for a designated itinerary. The fixed TrureTuring result discharges the negation for the full frozen scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c3eb7f2a3da7bbde47f0d5baef3b4aebf8131bbf2860419ff9a92f505a1a429",
+  "repository": "lean4human/L4H-20261209-180334-F07F-FernandezDegradeFireExhaustiveFiring",
+  "reviewer_operation": "site-review-ZrE3JiGVtMgYAZaDrZGGbPSrVZhCrHpz_n-1OcNn0yo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full reviewed assertion is the author’s general exclusion for periodic trajectories in the strongly coupled three-cell graph, anchored in §5, p. 11. The clauses cover all its model data, strict bounds, initial and per-event conditions, state periodicity and every three-event firing window. The cube condition follows from the positive cut–reset recurrence and periodicity, while uniqueness of the first threshold wait and label makes a repeated post-reset state a repeated continuous-time trajectory. The separate six-firing calculation, the §2 optimal coupling question and the §5 rarity and general recurrence questions are outside this particular assertion.",
+  "source_digest": "53cfe8fc8cd4fe0d046828a20d5951e87abd46d6c5fc82e891f64767ab96fb22",
+  "target_id": "proposition"
+}
